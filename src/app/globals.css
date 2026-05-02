@@ -1,26 +1,139 @@
+/* السطر الأول: استدعاء المكتبة الأساسية */
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --primary-color: #bc6c25;   /* الطوبي */
+  --secondary-color: #283618; /* الزيتي */
+  --accent-color: #dda15e;    /* البيج الداكن */
+  --bg-color: #fefae0;       /* الكريمي الفاتح للخلفية */
+  --card-bg: #ffffff;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--secondary-color);
+  font-family: ui-sans-serif, system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* تنسيق شريط التمرير */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+/* حركات الظهور */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out forwards;
+}
+
+/* تصميم الكرت الاحترافي الجديد (بدون أيقونات نهائياً) */
+.topic-card {
+  background: linear-gradient(145deg, #ffffff, #f0f0f0);
+  border-radius: 1.5rem;
+  padding: 3.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  border: 1px solid rgba(40, 54, 24, 0.05);
+  box-shadow: 0 10px 25px -10px rgba(40, 54, 24, 0.1);
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+}
+
+.topic-card:hover {
+  transform: translateY(-10px);
+  background: #ffffff;
+  border-color: var(--primary-color);
+  box-shadow: 0 25px 40px -15px rgba(40, 54, 24, 0.15);
+}
+
+/* شريط جانبي يمين يظهر عند الحوم (Hover) لإضفاء لمسة جمالية */
+.topic-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 6px;
+  height: 100%;
+  background: var(--primary-color);
+  opacity: 0.1;
+  transition: all 0.3s ease;
+}
+
+.topic-card:hover::before {
+  opacity: 1;
+  width: 10px;
+}
+
+/* تنسيق العنوان داخل الكرت */
+.topic-title {
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--secondary-color);
+  margin-top: 0;
+  line-height: 1.4;
+  transition: color 0.3s ease;
+}
+
+.topic-card:hover .topic-title {
+  color: var(--primary-color);
+}
+
+/* تنسيق الشارة (Badge) */
+.topic-badge {
+  font-size: 0.7rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  background: rgba(188, 108, 37, 0.1);
+  color: var(--primary-color);
+  padding: 4px 12px;
+  border-radius: 50px;
+  margin-bottom: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+/* تنسيق الأزرار الأساسية */
+.btn-primary {
+  display: inline-block;
+  padding: 0.8rem 2rem;
+  color: #ffffff;
+  border-radius: 1rem;
+  font-weight: 700;
+  background-color: var(--primary-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px -5px rgba(188, 108, 37, 0.3);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: #a35d1f;
+  transform: translateY(-2px);
+  box-shadow: 0 15px 25px -5px rgba(188, 108, 37, 0.4);
+}
+
+/* إخفاء أي تأثيرات قديمة (After) */
+.topic-card::after {
+  display: none;
+}
+
+button {
+  user-select: none;
+  outline: none;
 }
